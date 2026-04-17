@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn GNN from Scratch – Beginner Friendly Guide</title>
+    <meta name="description" content="A beginner friendly guide to understanding Graph Neural Networks (GNN) in Deep Learning. Learn visually and simply.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="progress-container">
+        <div id="progress-bar"></div>
+    </div>
+    
+    <nav class="glass-nav">
+        <div class="logo">Learn GNN</div>
+        <div class="nav-links">
+            <button id="dark-mode-toggle" class="btn-icon">
+                <svg id="moon-icon" viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                <svg id="sun-icon" viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" style="display: none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- 1. Hero Section -->
+    <header class="section hero-section" id="hero">
+        <div class="content-wrapper">
+            <h1 class="gradient-text">Learn Graph Neural Networks Easily</h1>
+            <p class="subtitle">Understand connected data step by step</p>
+            <button class="btn-primary animate-btn" onclick="document.getElementById('intro').scrollIntoView({behavior: 'smooth'})">Start Learning</button>
+        </div>
+    </header>
+
+    <!-- 2. Introduction to Neural Networks -->
+    <section class="section" id="intro">
+        <div class="content-wrapper">
+            <h2>Introduction to Neural Networks</h2>
+            <div class="glass-card">
+                <p><strong>Artificial Neural Networks (ANN)</strong> are great for learning patterns in standard data (like tables). <strong>CNNs</strong> perform well on images, and <strong>RNNs</strong> on text or video sequences.</p>
+                <p>But they struggle with <strong>graph-structured data</strong>—data where the <em>relationships</em> and <em>connections</em> between objects are just as important as the objects themselves.</p>
+                <div class="examples-grid">
+                    <div class="example-item">👥 Social network friends</div>
+                    <div class="example-item">🗺️ Road maps</div>
+                    <div class="example-item">🧪 Molecules</div>
+                    <div class="example-item">🛒 Recommendation systems</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. What is GNN? -->
+    <section class="section highlight-bg" id="what-is-gnn">
+        <div class="content-wrapper">
+            <h2>What is GNN?</h2>
+            <div class="glass-card standout-card">
+                <p class="large-text">A <strong>GNN</strong> is a neural network designed to learn from nodes and their connections (edges).</p>
+                <ul class="feature-list">
+                    <li>✨ It learns not only from a node's own features, but also from its <strong>neighbors</strong>.</li>
+                    <li>✨ Highly useful when <strong>relationships matter</strong>!</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Real-Life Analogy -->
+    <section class="section" id="analogies">
+        <div class="content-wrapper">
+            <h2>Real-Life Analogies</h2>
+            <div class="card-grid">
+                <div class="glass-card analogy-card">
+                    <div class="icon">🎓</div>
+                    <h3>Social Circle</h3>
+                    <p>A student's behavior can be influenced by their friends. We look at who they are connected to.</p>
+                </div>
+                <div class="glass-card analogy-card">
+                    <div class="icon">🚗</div>
+                    <h3>Road Navigation</h3>
+                    <p>Cities connected by roads. The traffic in one city affects the other connected cities.</p>
+                </div>
+                <div class="glass-card analogy-card">
+                    <div class="icon">👨‍👩‍👧‍👦</div>
+                    <h3>Family Tree</h3>
+                    <p>Understanding relationships and passing down traits between generations of people.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Important Terminologies -->
+    <section class="section" id="terminology">
+        <div class="content-wrapper">
+            <h2>Important Terminologies</h2>
+            <div class="term-grid">
+                <div class="term-card"><span>Node</span><div class="tooltip">An entity or object (e.g., a person or a city).</div></div>
+                <div class="term-card"><span>Edge</span><div class="tooltip">The connection or relationship between two nodes.</div></div>
+                <div class="term-card"><span>Graph</span><div class="tooltip">A collection of nodes and edges connecting them.</div></div>
+                <div class="term-card"><span>Directed Graph</span><div class="tooltip">Edges have a specific direction (A points to B).</div></div>
+                <div class="term-card"><span>Undirected Graph</span><div class="tooltip">Edges are explicitly two-way connections.</div></div>
+                <div class="term-card"><span>Neighbor Node</span><div class="tooltip">A node directly connected to another node via an edge.</div></div>
+                <div class="term-card"><span>Adjacency Matrix</span><div class="tooltip">A grid showing which nodes are connected to which.</div></div>
+                <div class="term-card"><span>Node Features</span><div class="tooltip">The properties of a single node (e.g., age, weight).</div></div>
+                <div class="term-card"><span>Message Passing</span><div class="tooltip">Nodes sharing their information with their neighbors.</div></div>
+                <div class="term-card"><span>Aggregation</span><div class="tooltip">Combining the gathered neighbour information into one value.</div></div>
+                <div class="term-card"><span>Embedding</span><div class="tooltip">A continuous vector representation of a node's learned combined info.</div></div>
+                <div class="term-card"><span>Graph Convolution</span><div class="tooltip">A mathematical operation to blend neighbor features dynamically.</div></div>
+                <div class="term-card"><span>Graph Classification</span><div class="tooltip">Predicting a label for the entire graph (e.g., is a molecule toxic?).</div></div>
+                <div class="term-card"><span>Node Classification</span><div class="tooltip">Predicting a label for a specific node (e.g., is this user a bot?).</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Types of Graph Data -->
+    <section class="section highlight-bg" id="graph-types">
+        <div class="content-wrapper">
+            <h2>Types of Graph Data</h2>
+            <div class="checklist-grid">
+                <div class="check-item"><span class="check">✔</span> Social Networks</div>
+                <div class="check-item"><span class="check">✔</span> Citation Networks</div>
+                <div class="check-item"><span class="check">✔</span> Molecular Structures</div>
+                <div class="check-item"><span class="check">✔</span> Transport Networks</div>
+                <div class="check-item"><span class="check">✔</span> E-commerce Recommendation Graphs</div>
+                <div class="check-item"><span class="check">✔</span> Fraud Detection Networks</div>
+                <div class="check-item"><span class="check">✔</span> Knowledge Graphs</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. How GNN Works (Visualization) -->
+    <section class="section" id="how-it-works">
+        <div class="content-wrapper">
+            <h2>How GNN Works</h2>
+            <p>Node A collects information from B and C. It updates its value, repeating layer by layer.</p>
+            <div class="animation-container">
+                <canvas id="gnn-canvas" width="400" height="250"></canvas>
+            </div>
+            <p class="text-center"><em>B → A ← C</em><br>Node A becomes smarter after neighbor learning!</p>
+        </div>
+    </section>
+
+    <!-- 8. Simple Worked-Out Numerical Example -->
+    <section class="section highlight-bg" id="numerical-example">
+        <div class="content-wrapper">
+            <h2>Simple Worked-Out Numerical Example</h2>
+            <div class="glass-card interactive-card">
+                <p>Graph: <strong>A</strong> is connected to <strong>B</strong> and <strong>C</strong>.</p>
+                <div class="node-values">
+                    <div class="node-badge" id="node-a-badge">A = <span id="node-a-val">2</span></div>
+                    <div class="node-badge">B = <span id="node-b-val">4</span></div>
+                    <div class="node-badge">C = <span id="node-c-val">6</span></div>
+                </div>
+                <p><strong>Rule:</strong> New A = Average(A, B, C)</p>
+                
+                <div id="math-step" class="math-box hidden">
+                    New A = (2 + 4 + 6) / 3 = <strong>4</strong> <br>
+                    <small>Node A improved using its neighbors!</small>
+                </div>
+
+                <div class="text-center">
+                    <button class="btn-primary" id="next-agg-step">👉 Next Aggregation Step</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. GNN Layer Concept -->
+    <section class="section" id="layers">
+        <div class="content-wrapper">
+            <h2>GNN Layer Concept</h2>
+            <p>Each layer means each node gathers information from one-hop neighbors.</p>
+            <div class="layer-explainer">
+                <div class="layer-item"><strong>1 Layer</strong> = immediate neighbors</div>
+                <div class="layer-item"><strong>2 Layers</strong> = neighbors of neighbors</div>
+                <div class="layer-item"><strong>3 Layers</strong> = wider network knowledge</div>
+            </div>
+            <div class="ripple-container">
+                <div class="center-node">Node</div>
+                <div class="ripple layer1"></div>
+                <div class="ripple layer2"></div>
+                <div class="ripple layer3"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. Why GNN is Powerful -->
+    <section class="section highlight-bg" id="why-gnn">
+        <div class="content-wrapper">
+            <h2>Why GNN is Powerful</h2>
+            <div class="card-grid">
+                <div class="glass-card hover-lift">Learns relationships deeply</div>
+                <div class="glass-card hover-lift">Handles irregular connected data gracefully</div>
+                <div class="glass-card hover-lift">Uses both structural shape + node features</div>
+                <div class="glass-card hover-lift">Powerful for modern science & recommendations</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 11. Metrics Used in GNN -->
+    <section class="section" id="metrics">
+        <div class="content-wrapper">
+            <h2>Metrics Used in GNN</h2>
+            <div class="metrics-container">
+                <div class="glass-card metric-group">
+                    <h3>Node Classification</h3>
+                    <p>Accuracy, Precision, Recall, F1 Score</p>
+                </div>
+                <div class="glass-card metric-group">
+                    <h3>Link Prediction</h3>
+                    <p>ROC-AUC, Precision@K</p>
+                </div>
+                <div class="glass-card metric-group">
+                    <h3>Regression</h3>
+                    <p>MAE (Mean Absolute Error), RMSE</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 12. Where GNN is Used -->
+    <section class="section highlight-bg" id="applications">
+        <div class="content-wrapper">
+            <h2>Where GNN is Used</h2>
+            <div class="icon-grid">
+                <div class="icon-box">👥 Friend recommendation</div>
+                <div class="icon-box">🚨 Fraud detection</div>
+                <div class="icon-box">💊 Drug discovery</div>
+                <div class="icon-box">🚦 Traffic prediction</div>
+                <div class="icon-box">🧬 Protein interaction</div>
+                <div class="icon-box">🔍 Search engines</div>
+                <div class="icon-box">📦 Supply chain optimization</div>
+                <div class="icon-box">🔐 Cybersecurity</div>
+                <div class="icon-box">🛒 E-commerce recommendations</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 13. Best Data Type for GNN -->
+    <section class="section" id="best-data">
+        <div class="content-wrapper">
+            <h2>Best Data Type for GNN</h2>
+            <div class="checklist-grid visually-appealing">
+                <div class="check-item"><span class="check">✔</span> Connected Data</div>
+                <div class="check-item"><span class="check">✔</span> Network Data</div>
+                <div class="check-item"><span class="check">✔</span> Relationship Data</div>
+                <div class="check-item"><span class="check">✔</span> Non-grid Structured Data</div>
+                <div class="check-item"><span class="check">✔</span> Multi-entity Interaction Data</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 14. Limitations of GNN -->
+    <section class="section highlight-bg" id="limitations">
+        <div class="content-wrapper">
+            <h2>Limitations of GNN</h2>
+            <div class="card-grid">
+                <div class="glass-card warning">Large graphs are computationally expensive to process</div>
+                <div class="glass-card warning">Over-smoothing in deep layers makes nodes look identical</div>
+                <div class="glass-card warning">Relies heavily on having a good underlying graph structure</div>
+                <div class="glass-card warning">Considerably harder to tune than basic ANN basics</div>
+            </div>
+            <div class="advanced-models">
+                <h3>Advanced GNN Models to the Rescue:</h3>
+                <p>👉 GAT (Graph Attention Network)</p>
+                <p>👉 GraphSAGE</p>
+                <p>👉 GCN (Graph Convolutional Network)</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 15. Comparison Table -->
+    <section class="section" id="comparison">
+        <div class="content-wrapper">
+            <h2>Model Comparison</h2>
+            <div class="table-container glass-card">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Model</th>
+                            <th>Best For</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>ANN</strong></td>
+                            <td>Tabular data</td>
+                        </tr>
+                        <tr>
+                            <td><strong>CNN</strong></td>
+                            <td>Images</td>
+                        </tr>
+                        <tr>
+                            <td><strong>RNN</strong></td>
+                            <td>Sequence data (text, time)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>GNN</strong></td>
+                            <td>Graph / Connected data</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- 16. Interactive Quiz Section -->
+    <section class="section highlight-bg" id="quiz">
+        <div class="content-wrapper">
+            <h2>Interactive Quiz</h2>
+            <div class="glass-card quiz-card" id="quiz-container">
+                <div id="quiz-question-container">
+                    <h3 id="question-text">Question 1/5</h3>
+                    <div id="options-container" class="options-grid"></div>
+                </div>
+                <div id="quiz-result" class="hidden">
+                    <h3>Quiz Complete!</h3>
+                    <p class="large-text">Your score: <span id="score-text"></span>/5</p>
+                    <button class="btn-primary" onclick="resetQuiz()">Retry Quiz</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 17. Final Summary Section -->
+    <section class="section" id="summary">
+        <div class="content-wrapper">
+            <blockquote class="large-quote gradient-text">
+                "GNN is used when relationships between objects matter."
+            </blockquote>
+        </div>
+    </section>
+
+    <!-- 18. Footer -->
+    <footer class="footer">
+        <p>Created for Deep Learning Beginners</p>
+        <p>Learn AI visually • Responsive design</p>
+    </footer>
+
+    <!-- Beginner Tip Popup -->
+    <div id="beginner-tip" class="tip-popup">
+        <div class="tip-content">
+            <span class="close-tip" id="close-tip-btn">&times;</span>
+            <h4>💡 Beginner Tip</h4>
+            <p>Think of nodes as people and edges as their friendships!</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
